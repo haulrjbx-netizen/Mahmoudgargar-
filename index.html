@@ -1,1238 +1,564 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>شحن الألعاب | ماين كرافت • فري فاير • ببجي • ألعاب أخرى</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg: #f5f7fb;
-            --surface: #ffffff;
-            --surface-alt: #f0f2f8;
-            --text: #1e1e2f;
-            --text-secondary: #4a4a68;
-            --primary: #6c5ce7;
-            --primary-glow: #a29bfe;
-            --accent: #00cec9;
-            --gold: #f9a825;
-            --danger: #e17055;
-            --border: #e0e0f0;
-            --shadow: 0 20px 35px rgba(0, 0, 0, 0.05), 0 8px 18px rgba(0, 0, 0, 0.04);
-            --card-shadow: 0 25px 40px -18px rgba(0, 0, 0, 0.1), 0 10px 20px -8px rgba(0, 0, 0, 0.06);
-            --glass: rgba(255, 255, 255, 0.65);
-            --blur: blur(18px);
-            --radius: 2rem;
-            --radius-sm: 1.2rem;
-            --transition: 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
-        }
-
-        body.dark {
-            --bg: #0f0f1a;
-            --surface: #1a1a2e;
-            --surface-alt: #23233a;
-            --text: #ede7f6;
-            --text-secondary: #b0b0cc;
-            --primary: #a29bfe;
-            --primary-glow: #6c5ce7;
-            --accent: #55efc4;
-            --gold: #ffb300;
-            --danger: #ff7675;
-            --border: #2d2d4a;
-            --shadow: 0 20px 35px rgba(0, 0, 0, 0.5);
-            --card-shadow: 0 25px 40px -18px rgba(0, 0, 0, 0.6);
-            --glass: rgba(20, 20, 40, 0.7);
-        }
-
-        body {
-            background: var(--bg);
-            font-family: 'Cairo', sans-serif;
-            color: var(--text);
-            transition: background 0.4s, color 0.3s;
-            line-height: 1.5;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: 0.25;
-            animation: float 18s infinite alternate ease-in-out;
-        }
-
-        .orb1 {
-            width: 500px;
-            height: 500px;
-            background: var(--primary-glow);
-            top: -150px;
-            left: -100px;
-            animation-duration: 22s;
-        }
-
-        .orb2 {
-            width: 400px;
-            height: 400px;
-            background: var(--accent);
-            bottom: -120px;
-            right: -80px;
-            animation-duration: 25s;
-            animation-delay: -4s;
-        }
-
-        .orb3 {
-            width: 350px;
-            height: 350px;
-            background: var(--gold);
-            top: 40%;
-            left: 50%;
-            animation-duration: 20s;
-            animation-delay: -8s;
-        }
-
-        @keyframes float {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-            100% {
-                transform: translate(60px, -70px) scale(1.25);
-            }
-        }
-
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 1.2rem 1.8rem;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* وضع الجوال */
-        body.mobile-view .container {
-            padding: 0.6rem;
-        }
-        body.mobile-view .card-grid {
-            grid-template-columns: 1fr !important;
-            gap: 1rem;
-        }
-        body.mobile-view .nav-menu {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 0.4rem;
-        }
-        body.mobile-view .top-bar {
-            flex-direction: column;
-            text-align: center;
-            border-radius: 2rem;
-        }
-
-        .top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-            background: var(--glass);
-            backdrop-filter: var(--blur);
-            -webkit-backdrop-filter: var(--blur);
-            border: 1px solid var(--border);
-            border-radius: 4rem;
-            padding: 0.7rem 2rem;
-            margin-bottom: 2rem;
-            box-shadow: var(--shadow);
-            transition: all var(--transition);
-        }
-
-        .developer-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--primary);
-            background: var(--surface-alt);
-            padding: 0.4rem 1.3rem;
-            border-radius: 3rem;
-            letter-spacing: 0.5px;
-        }
-
-        .developer-brand i {
-            font-size: 1.3rem;
-            color: var(--accent);
-        }
-
-        .site-name {
-            font-size: 1.8rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin: 0 0.5rem;
-        }
-
-        .controls {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-        }
-
-        .icon-btn {
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
-            color: var(--text);
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 1.2rem;
-            transition: all var(--transition);
-            backdrop-filter: blur(12px);
-        }
-
-        .icon-btn:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 18px rgba(108, 92, 231, 0.4);
-        }
-
-        .lang-select {
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 0.5rem 2rem 0.5rem 1rem;
-            border-radius: 3rem;
-            font-weight: 700;
-            font-family: 'Cairo', sans-serif;
-            cursor: pointer;
-            transition: all var(--transition);
-            font-size: 0.9rem;
-            appearance: none;
-            -webkit-appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a4a68' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: left 0.7rem center;
-            background-size: 12px;
-        }
-
-        .nav-menu {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin: 1.8rem 0 2.2rem;
-            background: var(--glass);
-            backdrop-filter: var(--blur);
-            -webkit-backdrop-filter: var(--blur);
-            border-radius: 4rem;
-            padding: 0.8rem 1.8rem;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow);
-        }
-
-        .nav-item {
-            padding: 0.7rem 1.6rem;
-            border-radius: 3rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all var(--transition);
-            color: var(--text-secondary);
-            background: transparent;
-            border: none;
-            font-family: 'Cairo', sans-serif;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .nav-item i {
-            font-size: 1.1rem;
-        }
-
-        .nav-item.active,
-        .nav-item:hover {
-            background: var(--primary);
-            color: #fff;
-            box-shadow: 0 10px 20px -8px var(--primary-glow);
-            transform: translateY(-2px);
-        }
-
-        .section {
-            display: none;
-            animation: fadeSlide 0.5s ease;
-        }
-
-        .section.active {
-            display: block;
-        }
-
-        @keyframes fadeSlide {
-            0% {
-                opacity: 0;
-                transform: translateY(25px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .section-title {
-            font-size: 2.3rem;
-            font-weight: 800;
-            margin-bottom: 1.8rem;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            color: var(--text);
-        }
-
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 1.8rem;
-        }
-
-        .card {
-            background: var(--surface);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.8rem 1.5rem;
-            box-shadow: var(--card-shadow);
-            transition: all var(--transition);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 30px 45px -15px rgba(108, 92, 231, 0.3);
-            border-color: var(--primary-glow);
-        }
-
-        .card .emoji-badge {
-            font-size: 2.8rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .card h3 {
-            font-size: 1.7rem;
-            font-weight: 800;
-            margin: 0.5rem 0;
-        }
-
-        .price-egp {
-            font-size: 2rem;
-            font-weight: 900;
-            color: var(--primary);
-        }
-
-        .price-usd {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-        }
-
-        .btn-buy {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.8rem 2rem;
-            border-radius: 3rem;
-            font-weight: 700;
-            font-family: 'Cairo', sans-serif;
-            cursor: pointer;
-            transition: all var(--transition);
-            font-size: 1rem;
-            width: 100%;
-            margin-top: 0.8rem;
-        }
-
-        .btn-buy:hover {
-            background: var(--accent);
-            color: #000;
-            box-shadow: 0 12px 25px rgba(0, 206, 201, 0.4);
-        }
-
-        .payment-methods {
-            display: flex;
-            justify-content: center;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-            margin: 0.8rem 0;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            background: var(--surface-alt);
-            padding: 0.5rem;
-            border-radius: 2rem;
-        }
-
-        .payment-methods span {
-            background: var(--surface);
-            padding: 0.3rem 0.9rem;
-            border-radius: 2rem;
-            font-weight: 600;
-        }
-
-        /* قسم الألعاب الجديدة */
-        .game-slider-card {
-            margin-bottom: 2rem;
-        }
-
-        .range-container {
-            margin: 1rem 0;
-        }
-
-        .range-container input[type="range"] {
-            width: 100%;
-            accent-color: var(--primary);
-        }
-
-        .random-points {
-            background: var(--surface-alt);
-            padding: 0.8rem;
-            border-radius: 2rem;
-            margin-top: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-weight: 600;
-        }
-
-        .random-points span {
-            font-size: 1.2rem;
-            color: var(--primary);
-        }
-
-        .btn-random {
-            background: var(--gold);
-            border: none;
-            color: #000;
-            padding: 0.4rem 1.2rem;
-            border-radius: 2rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .btn-random:hover {
-            background: #ffb300;
-            transform: scale(1.02);
-        }
-
-        .cash-payment-section {
-            background: var(--glass);
-            backdrop-filter: var(--blur);
-            -webkit-backdrop-filter: var(--blur);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 2rem;
-            margin: 3rem 0 2rem;
-            box-shadow: var(--shadow);
-            text-align: center;
-        }
-
-        .cash-methods {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 2.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .cash-method {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            transition: transform 0.2s;
-            cursor: pointer;
-        }
-
-        .cash-method:hover {
-            transform: translateY(-5px);
-        }
-
-        .cash-logo {
-            width: 70px;
-            height: 70px;
-            background: var(--surface);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            font-weight: 900;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-            border: 2px solid var(--border);
-            color: var(--primary);
-            background: linear-gradient(145deg, var(--surface-alt), var(--surface));
-        }
-
-        .vodafone-logo {
-            color: #e60000;
-            background: #fff0f0;
-        }
-        .orange-logo {
-            color: #ff6600;
-            background: #fff4e6;
-        }
-        .etisalat-logo {
-            color: #0077b6;
-            background: #e6f4ff;
-        }
-
-        .cash-method span {
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--text);
-        }
-
-        .developer-contact {
-            margin-top: 2rem;
-            background: var(--primary);
-            color: white;
-            padding: 0.8rem 2rem;
-            border-radius: 3rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.7rem;
-            font-weight: 700;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        .developer-contact:hover {
-            background: var(--accent);
-            color: #000;
-        }
-
-        .whatsapp-float {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #25D366;
-            color: white;
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
-            z-index: 999;
-            transition: all 0.3s;
-            cursor: pointer;
-            text-decoration: none;
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.08);
-            box-shadow: 0 18px 35px rgba(37, 211, 102, 0.7);
-        }
-
-        .search-mods {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 2rem;
-            margin-top: 2rem;
-            border: 1px solid var(--border);
-            text-align: center;
-        }
-
-        .search-mods input {
-            width: 70%;
-            padding: 1rem 1.8rem;
-            border-radius: 3rem;
-            border: 2px solid var(--border);
-            background: var(--surface-alt);
-            font-family: 'Cairo', sans-serif;
-            font-size: 1rem;
-            color: var(--text);
-        }
-
-        .search-mods button {
-            background: var(--primary);
-            border: none;
-            color: white;
-            padding: 1rem 2.2rem;
-            border-radius: 3rem;
-            margin-right: 0.5rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 2rem;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 0.8rem;
-            }
-            .nav-menu {
-                gap: 0.3rem;
-                padding: 0.5rem;
-            }
-            .nav-item {
-                padding: 0.5rem 1rem;
-                font-size: 0.8rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>مركز شحن الألعاب | محمود قرقار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f5f0e8;
+      --surface: #fffaf3;
+      --primary: #1e2b3c;
+      --secondary: #b68b40;
+      --accent: #0abab5;
+      --text: #2c2416;
+      --text-secondary: #5e5544;
+      --border: #e0d5c1;
+      --shadow: 0 10px 25px -8px rgba(0,0,0,0.1);
+      --card-bg: #ffffff;
+      --hover-glow: 0 0 24px rgba(10,186,181,0.3);
+      --gold-gradient: linear-gradient(135deg, #b68b40 0%, #e5c47c 100%);
+      --radius: 22px;
+      --transition: all 0.35s ease;
+    }
+    body.dark {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --primary: #e0d5c1;
+      --secondary: #d4af37;
+      --accent: #00e5ff;
+      --text: #f0ead6;
+      --text-secondary: #b0a596;
+      --border: #3a3324;
+      --shadow: 0 10px 28px -8px rgba(0,0,0,0.7);
+      --card-bg: #242424;
+      --hover-glow: 0 0 30px rgba(0,229,255,0.4);
+    }
+    body {
+      background: var(--bg);
+      font-family: 'Cairo', sans-serif;
+      color: var(--text);
+      transition: background 0.4s, color 0.4s;
+      min-height: 100vh;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+    /* شاشة المصادقة */
+    #authScreen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+    }
+    .auth-card {
+      background: var(--card-bg);
+      padding: 40px 30px;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+    }
+    .auth-card h2 { margin-bottom: 25px; color: var(--secondary); }
+    .form-group { margin-bottom: 18px; text-align: right; }
+    .form-group label { font-weight: 700; margin-bottom: 6px; display: block; }
+    .form-group input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 40px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+    }
+    .btn {
+      background: var(--accent);
+      border: none;
+      color: #000;
+      font-weight: bold;
+      padding: 12px 28px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      margin: 5px;
+    }
+    .btn:hover { background: var(--secondary); color: #fff; transform: scale(1.03); }
+    .btn-block { width: 100%; margin: 10px 0; }
+    .toggle-link { color: var(--accent); cursor: pointer; font-weight: 700; margin-top: 15px; display: inline-block; }
+    .error-msg { color: #e74c3c; font-size: 0.9rem; margin-top: 5px; }
+    /* الهيدر */
+    header {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo-area { display: flex; align-items: center; gap: 10px; }
+    .logo-icon { font-size: 2.2rem; color: var(--secondary); }
+    .site-name {
+      font-weight: 900;
+      font-size: 1.6rem;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .developer-tag {
+      background: var(--card-bg);
+      padding: 6px 16px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 30px;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active-tab {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      box-shadow: var(--hover-glow);
+    }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .icon-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 42px; height: 42px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+    .icon-btn:hover { background: var(--accent); color: #000; }
+    .lang-select {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 9px 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .user-menu { display: flex; align-items: center; gap: 8px; }
+    /* الصفحات */
+    .page-section { display: none; animation: fadeIn 0.4s ease; }
+    .page-section.active-page { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    section { margin: 30px 0; }
+    .section-title {
+      font-size: 2rem; font-weight: 900; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+      color: var(--primary); border-bottom: 2px solid var(--secondary); padding-bottom: 8px;
+    }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .game-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .game-card:hover { transform: translateY(-5px); box-shadow: var(--hover-glow); }
+    .game-card .emoji-big { font-size: 2.4rem; }
+    .price-row { display: flex; justify-content: space-between; margin: 10px 0; font-weight: 700; }
+    .price-egp { color: var(--secondary); font-size: 1.2rem; }
+    .price-usd { color: var(--accent); font-size: 0.9rem; }
+    .slider-group { margin: 12px 0; background: var(--bg); padding: 10px 15px; border-radius: 12px; }
+    .slider-group label { font-weight: 700; display: block; margin-bottom: 4px; }
+    .slider-group input[type=range] { width: 100%; accent-color: var(--accent); }
+    .slider-value { font-weight: 700; color: var(--accent); }
+    .payment-icons { display: flex; gap: 10px; font-size: 1.4rem; color: var(--text-secondary); }
+    .random-points { font-weight: bold; color: var(--accent); margin-top: 8px; }
+    .whatsapp-float {
+      position: fixed; bottom: 20px; right: 20px;
+      background: #25d366; color: white; border-radius: 60px;
+      padding: 12px 22px; display: flex; align-items: center; gap: 8px;
+      font-weight: bold; box-shadow: 0 8px 20px rgba(37,211,102,0.4);
+      z-index: 200; text-decoration: none;
+    }
+    .search-box { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-box input { flex: 1; padding: 12px 18px; border-radius: 30px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+    @media (max-width: 768px) {
+      .header-inner { flex-direction: column; }
+      .nav-links { justify-content: center; }
+      .section-title { font-size: 1.5rem; }
+    }
+  </style>
 </head>
 <body>
-<div class="bg-animation">
-    <div class="orb orb1"></div>
-    <div class="orb orb2"></div>
-    <div class="orb orb3"></div>
-</div>
 
-<div class="container">
-    <div class="top-bar">
-        <div class="developer-brand">
-            <i class="fas fa-code"></i>
-            <span data-i18n="developer">مطور: محمود قرقار</span>
+  <!-- شاشة تسجيل الدخول / إنشاء حساب -->
+  <div id="authScreen">
+    <div class="auth-card">
+      <i class="fas fa-gamepad logo-icon" style="font-size: 3rem; color: var(--secondary);"></i>
+      <h2 id="authTitle">تسجيل الدخول</h2>
+      <div id="loginForm">
+        <div class="form-group"><label>اسم المستخدم</label><input type="text" id="loginUsername" placeholder="أدخل اسم المستخدم"></div>
+        <div class="form-group"><label>كلمة المرور</label><input type="password" id="loginPassword" placeholder="كلمة المرور"></div>
+        <div id="loginError" class="error-msg"></div>
+        <button class="btn btn-block" onclick="login()"><i class="fas fa-sign-in-alt"></i> دخول</button>
+        <span class="toggle-link" onclick="toggleAuthMode('register')">ليس لديك حساب؟ إنشاء حساب جديد</span>
+      </div>
+      <div id="registerForm" style="display: none;">
+        <div class="form-group"><label>اسم المستخدم</label><input type="text" id="regUsername" placeholder="اختر اسم مستخدم"></div>
+        <div class="form-group"><label>كلمة المرور</label><input type="password" id="regPassword" placeholder="كلمة المرور"></div>
+        <div id="regError" class="error-msg"></div>
+        <button class="btn btn-block" onclick="register()"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+        <span class="toggle-link" onclick="toggleAuthMode('login')">لديك حساب بالفعل؟ تسجيل الدخول</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- التطبيق الرئيسي (يختفي حتى تسجيل الدخول) -->
+  <div id="appMain" style="display: none;">
+    <header>
+      <div class="container header-inner">
+        <div class="logo-area">
+          <i class="fas fa-gamepad logo-icon"></i>
+          <span class="site-name">مركز شحن الألعاب</span>
         </div>
-        <div class="site-name" data-i18n="siteName">🎮 شحن الألعاب</div>
+        <div class="developer-tag"><i class="fas fa-code"></i> محمود قرقار</div>
+        <div class="nav-links" id="mainNav">
+          <a data-page="minecraft" class="active-tab">⛏️ ماين كرافت</a>
+          <a data-page="freefire">🔥 فري فاير</a>
+          <a data-page="pubg">🎯 ببجي</a>
+          <a data-page="ludoking">🎲 Ludo</a>
+          <a data-page="codmobile">💣 CoD</a>
+          <a data-page="roblox">🧱 Roblox</a>
+          <a data-page="mlbb">⚔️ MLBB</a>
+          <a data-page="armedheist">💰 Heist</a>
+          <a data-page="mods">🔍 مودات</a>
+        </div>
         <div class="controls">
-            <select id="languageSelect" class="lang-select">
-                <option value="ar">العربية</option>
-                <option value="en">English</option>
-                <option value="fr">Français</option>
-                <option value="es">Español</option>
-                <option value="de">Deutsch</option>
-                <option value="ru">Русский</option>
-                <option value="zh">中文</option>
-                <option value="ja">日本語</option>
-                <option value="ko">한국어</option>
-                <option value="pt">Português</option>
-            </select>
-            <button class="icon-btn" id="viewModeToggle" title="تبديل وضع الجوال/كمبيوتر">
-                <i class="fas fa-mobile-alt"></i>
-            </button>
-            <button class="icon-btn" id="darkModeToggle"><i class="fas fa-moon"></i></button>
-            <div class="developer-brand" style="padding:0.3rem 1rem;">
-                <i class="fas fa-shield-alt"></i> <span data-i18n="secure">آمن 100%</span>
-            </div>
+          <button id="darkModeToggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+          <select id="languageSelect" class="lang-select">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="ru">Русский</option>
+            <option value="zh">中文</option>
+            <option value="hi">हिन्दी</option>
+            <option value="pt">Português</option>
+            <option value="ja">日本語</option>
+          </select>
+          <div class="user-menu">
+            <span id="currentUserDisplay" style="font-weight: 700; margin: 0 8px;"></span>
+            <button class="icon-btn" onclick="logout()" title="تسجيل الخروج"><i class="fas fa-sign-out-alt"></i></button>
+          </div>
         </div>
-    </div>
+      </div>
+    </header>
 
-    <div class="nav-menu" id="navMenu">
-        <button class="nav-item active" data-section="minecraft"><i class="fas fa-cube"></i> <span data-i18n="minecraft">ماين كرافت</span></button>
-        <button class="nav-item" data-section="freefire"><i class="fas fa-fire"></i> <span data-i18n="freefire">فري فاير</span></button>
-        <button class="nav-item" data-section="pubg"><i class="fas fa-crosshairs"></i> <span data-i18n="pubg">ببجي موبايل</span></button>
-        <button class="nav-item" data-section="other-games"><i class="fas fa-gamepad"></i> <span data-i18n="otherGames">ألعاب أخرى</span></button>
-    </div>
+    <main class="container" id="mainContainer">
+      <!-- صفحات الألعاب -->
+      <div class="page-section active-page" id="page-minecraft">
+        <section><h2 class="section-title"><i class="fas fa-cube"></i> ماين كرافت (بيدروك) - كوينز</h2>
+        <div class="cards-grid">
+          <div class="game-card"><span class="emoji-big">💎⛏️</span><h3>100 كوينز</h3><div class="price-row"><span class="price-egp">200 جنيه</span><span class="price-usd">100$</span></div><div class="payment-icons"><i class="fas fa-wallet"></i> <i class="fas fa-sim-card"></i></div><div class="slider-group"><label>الكمية</label><input type="range" min="1" max="100" value="50" class="gem-slider"><span class="slider-value">50 كوينز</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شحن</button></div>
+          <div class="game-card"><span class="emoji-big">💎✨</span><h3>1000 كوينز</h3><div class="price-row"><span class="price-egp">1000 جنيه</span><span class="price-usd">500$</span></div><div class="payment-icons"><i class="fas fa-wallet"></i> <i class="fas fa-sim-card"></i></div><div class="slider-group"><label>الكمية</label><input type="range" min="100" max="1000" value="500" class="gem-slider"><span class="slider-value">500 كوينز</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شحن</button></div>
+        </div></section>
+      </div>
+      <div class="page-section" id="page-freefire">
+        <section><h2 class="section-title"><i class="fas fa-fire"></i> فري فاير</h2>
+        <div class="cards-grid">
+          <div class="game-card"><span class="emoji-big">🔥</span><h3>25 - 50</h3><div class="price-row"><span class="price-egp">EGP 25</span><span class="price-usd">50</span></div><div class="slider-group"><label>ماسات</label><input type="range" min="25" max="50" value="35" class="gem-slider"><span class="slider-value">35</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شراء</button></div>
+          <div class="game-card"><span class="emoji-big">🔥</span><h3>50 - 100</h3><div class="price-row"><span class="price-egp">EGP 50</span><span class="price-usd">100</span></div><div class="slider-group"><label>ماسات</label><input type="range" min="50" max="100" value="75" class="gem-slider"><span class="slider-value">75</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شراء</button></div>
+          <div class="game-card"><span class="emoji-big">🔥</span><h3>100 - 210</h3><div class="price-row"><span class="price-egp">EGP 100</span><span class="price-usd">210</span></div><div class="slider-group"><label>ماسات</label><input type="range" min="100" max="210" value="150" class="gem-slider"><span class="slider-value">150</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شراء</button></div>
+          <div class="game-card"><span class="emoji-big">🔥</span><h3>250 - 520</h3><div class="price-row"><span class="price-egp">EGP 250</span><span class="price-usd">520</span></div><div class="slider-group"><label>ماسات</label><input type="range" min="250" max="520" value="380" class="gem-slider"><span class="slider-value">380</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شراء</button></div>
+          <div class="game-card"><span class="emoji-big">🔥</span><h3>500 - 1,060</h3><div class="price-row"><span class="price-egp">EGP 500</span><span class="price-usd">1,060</span></div><div class="slider-group"><label>ماسات</label><input type="range" min="500" max="1060" value="750" class="gem-slider"><span class="slider-value">750</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شراء</button></div>
+        </div></section>
+      </div>
+      <div class="page-section" id="page-pubg">
+        <section><h2 class="section-title"><i class="fas fa-crosshairs"></i> ببجي موبايل</h2>
+        <div class="cards-grid">
+          <div class="game-card"><span class="emoji-big">🎯</span><h3>1000-2200</h3><div class="price-row"><span class="price-egp">EGP 1000</span><span class="price-usd">2200</span></div><div class="slider-group"><label>UC</label><input type="range" min="1000" max="2200" value="1500" class="gem-slider"><span class="slider-value">1500</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شحن</button></div>
+          <div class="game-card"><span class="emoji-big">🪖</span><h3>النخبة بلس</h3><div class="price-row"><span class="price-egp">503.99</span><span class="price-usd">539.99</span></div><div class="slider-group"><label>مستوى</label><input type="range" min="1" max="100" value="50" class="gem-slider"><span class="slider-value">50</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شراء</button></div>
+        </div></section>
+      </div>
+      <div class="page-section" id="page-ludoking">
+        <section><h2 class="section-title"><i class="fas fa-dice"></i> Ludo King</h2>
+        <div class="cards-grid">
+          <div class="game-card"><span class="emoji-big">🎲</span><h3>عملات</h3><div class="price-row"><span class="price-egp">100 جنيه</span><span class="price-usd">50$</span></div><div class="slider-group"><label>عملات</label><input type="range" min="100" max="5000" value="1000" class="gem-slider"><span class="slider-value">1000</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شحن</button></div>
+        </div></section>
+      </div>
+      <div class="page-section" id="page-codmobile">
+        <section><h2 class="section-title"><i class="fas fa-skull"></i> Call of Duty Mobile</h2>
+        <div class="cards-grid">
+          <div class="game-card"><span class="emoji-big">💣</span><h3>CP 80</h3><div class="price-row"><span class="price-egp">50 جنيه</span><span class="price-usd">25$</span></div><div class="slider-group"><label>CP</label><input type="range" min="80" max="800" value="200" class="gem-slider"><span class="slider-value">200</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شحن</button></div>
+        </div></section>
+      </div>
+      <div class="page-section" id="page-roblox">
+        <section><h2 class="section-title"><i class="fas fa-cubes"></i> Roblox</h2>
+        <div class="cards-grid">
+          <div class="game-card"><span class="emoji-big">🧱</span><h3>400 Robux</h3><div class="price-row"><span class="price-egp">150 جنيه</span><span class="price-usd">75$</span></div><div class="slider-group"><label>Robux</label><input type="range" min="400" max="4000" value="800" class="gem-slider"><span class="slider-value">800</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شحن</button></div>
+        </div></section>
+      </div>
+      <div class="page-section" id="page-mlbb">
+        <section><h2 class="section-title"><i class="fas fa-shield-haltered"></i> MLBB</h2>
+        <div class="cards-grid">
+          <div class="game-card"><span class="emoji-big">⚔️</span><h3>86 Diamonds</h3><div class="price-row"><span class="price-egp">80 جنيه</span><span class="price-usd">40$</span></div><div class="slider-group"><label>Diamonds</label><input type="range" min="86" max="860" value="200" class="gem-slider"><span class="slider-value">200</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شحن</button></div>
+        </div></section>
+      </div>
+      <div class="page-section" id="page-armedheist">
+        <section><h2 class="section-title"><i class="fas fa-mask"></i> Armed Heist</h2>
+        <div class="cards-grid">
+          <div class="game-card"><span class="emoji-big">💰</span><h3>نقود</h3><div class="price-row"><span class="price-egp">120 جنيه</span><span class="price-usd">60$</span></div><div class="slider-group"><label>نقود</label><input type="range" min="1000" max="50000" value="10000" class="gem-slider"><span class="slider-value">10000</span></div><div class="random-points"></div><button class="btn"><i class="fab fa-whatsapp"></i> شحن</button></div>
+        </div></section>
+      </div>
+      <div class="page-section" id="page-mods">
+        <section><h2 class="section-title"><i class="fas fa-search"></i> مودات ماين كرافت</h2>
+        <div style="background:var(--card-bg); padding:20px; border-radius:20px;">
+          <div class="search-box"><input type="text" id="modSearch" placeholder="ابحث عن مود..."><button class="btn" onclick="searchMods()"><i class="fas fa-search"></i> بحث</button></div>
+          <div id="searchResults" style="margin-top:15px;"></div>
+        </div></section>
+      </div>
+    </main>
 
-    <!-- الأقسام القديمة -->
-    <div id="minecraft" class="section active">
-        <h2 class="section-title"><i class="fas fa-cubes"></i> <span data-i18n="minecraftTitle">ماين كرافت (بيدروك - جافا)</span></h2>
-        <div class="card-grid">
-            <div class="card">
-                <div class="emoji-badge">💎💰</div>
-                <h3 data-i18n="coins100">100 كوينز</h3>
-                <p class="price-egp">200 جنيه مصري</p>
-                <p class="price-usd">100 دولار أمريكي 🇺🇸</p>
-                <button class="btn-buy" onclick="window.open('https://wa.me/201027141208','_blank')"><i class="fas fa-shopping-cart"></i> <span data-i18n="buyNow">شراء الآن</span></button>
-            </div>
-            <div class="card">
-                <div class="emoji-badge">💎💎💎</div>
-                <h3 data-i18n="coins1000">1000 كوينز</h3>
-                <p class="price-egp">1000 جنيه مصري</p>
-                <p class="price-usd">500 دولار أمريكي 🇺🇸</p>
-                <button class="btn-buy" onclick="window.open('https://wa.me/201027141208','_blank')"><i class="fas fa-shopping-cart"></i> <span data-i18n="buyNow">شراء الآن</span></button>
-            </div>
-        </div>
-        <div class="search-mods">
-            <h3 style="margin-bottom:1rem;"><i class="fas fa-search"></i> <span data-i18n="searchMods">ابحث عن مودات ماين كرافت</span></h3>
-            <input type="text" id="modSearch" placeholder="مثال: مود دروع, مود سيارات..." data-i18n-placeholder="modPlaceholder">
-            <button id="searchModBtn"><i class="fab fa-google"></i> <span data-i18n="searchGoogle">بحث جوجل</span></button>
-        </div>
-    </div>
+    <a href="https://wa.me/201027141208" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp fa-2x"></i> دعم واتساب</a>
+  </div>
 
-    <div id="freefire" class="section">
-        <h2 class="section-title"><i class="fas fa-fire"></i> <span data-i18n="freefireTitle">فري فاير - عروض الشحن</span></h2>
-        <div class="card-grid" id="freefireCards"></div>
-    </div>
-
-    <div id="pubg" class="section">
-        <h2 class="section-title"><i class="fas fa-crosshairs"></i> <span data-i18n="pubgTitle">ببجي موبايل - الأسعار</span></h2>
-        <div class="card-grid" id="pubgCards"></div>
-    </div>
-
-    <!-- صفحة الألعاب الجديدة -->
-    <div id="other-games" class="section">
-        <h2 class="section-title"><i class="fas fa-gamepad"></i> <span data-i18n="otherGamesTitle">ألعاب متنوعة</span></h2>
-        <div class="card-grid" id="otherGamesContainer"></div>
-    </div>
-
-    <div class="cash-payment-section">
-        <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;"><i class="fas fa-wallet"></i> <span data-i18n="cashMethods">طرق الدفع عبر الكاش</span></h3>
-        <p style="color: var(--text-secondary);" data-i18n="cashDesc">يمكنك الدفع مباشرة عبر المحافظ الإلكترونية</p>
-        <div class="cash-methods">
-            <div class="cash-method" onclick="window.open('https://wa.me/201027141208','_blank')">
-                <div class="cash-logo vodafone-logo"><i class="fas fa-sim-card"></i> VF</div>
-                <span>فودافون كاش</span>
-            </div>
-            <div class="cash-method" onclick="window.open('https://wa.me/201027141208','_blank')">
-                <div class="cash-logo orange-logo"><i class="fas fa-wifi"></i> OR</div>
-                <span>أورنج كاش</span>
-            </div>
-            <div class="cash-method" onclick="window.open('https://wa.me/201027141208','_blank')">
-                <div class="cash-logo etisalat-logo"><i class="fas fa-mobile-alt"></i> ET</div>
-                <span>اتصالات كاش</span>
-            </div>
-        </div>
-        <a href="https://wa.me/201027141208" target="_blank" class="developer-contact">
-            <i class="fab fa-whatsapp"></i> <span data-i18n="contactDev">تواصل مع المطور للدفع</span>
-        </a>
-    </div>
-</div>
-
-<a href="https://wa.me/201027141208" target="_blank" class="whatsapp-float" title="دعم عبر الواتساب">
-    <i class="fab fa-whatsapp"></i>
-</a>
-
-<footer class="container">
-    <p data-i18n="footer">© 2025 شحن الألعاب - تصميم محمود قرقار. جميع الحقوق محفوظة. 🔒 معاملات آمنة</p>
-</footer>
-
-<script>
+  <script>
     (function() {
-        // بيانات الترجمة (10 لغات)
-        const translations = {
-            ar: {
-                siteName: "🎮 شحن الألعاب",
-                developer: "مطور: محمود قرقار",
-                secure: "آمن 100%",
-                minecraft: "ماين كرافت",
-                freefire: "فري فاير",
-                pubg: "ببجي موبايل",
-                otherGames: "ألعاب أخرى",
-                minecraftTitle: "ماين كرافت (بيدروك - جافا)",
-                freefireTitle: "فري فاير - عروض الشحن",
-                pubgTitle: "ببجي موبايل - الأسعار",
-                otherGamesTitle: "ألعاب متنوعة",
-                coins100: "100 كوينز",
-                coins1000: "1000 كوينز",
-                buyNow: "شراء الآن",
-                searchMods: "ابحث عن مودات ماين كرافت",
-                searchGoogle: "بحث جوجل",
-                modPlaceholder: "مثال: مود دروع, مود سيارات...",
-                cashMethods: "طرق الدفع عبر الكاش",
-                cashDesc: "يمكنك الدفع مباشرة عبر المحافظ الإلكترونية",
-                contactDev: "تواصل مع المطور للدفع",
-                footer: "© 2025 شحن الألعاب - تصميم محمود قرقار. جميع الحقوق محفوظة. 🔒 معاملات آمنة",
-                selectPoints: "اختر عدد النقاط",
-                randomPoints: "نقاط عشوائية",
-                generate: "توليد",
-                points: "نقطة"
-            },
-            en: {
-                siteName: "🎮 Game Top-up",
-                developer: "Dev: Mahmoud Qarqar",
-                secure: "100% Secure",
-                minecraft: "Minecraft",
-                freefire: "Free Fire",
-                pubg: "PUBG Mobile",
-                otherGames: "Other Games",
-                minecraftTitle: "Minecraft (Bedrock - Java)",
-                freefireTitle: "Free Fire - Top-up Offers",
-                pubgTitle: "PUBG Mobile - Prices",
-                otherGamesTitle: "Various Games",
-                coins100: "100 Coins",
-                coins1000: "1000 Coins",
-                buyNow: "Buy Now",
-                searchMods: "Search Minecraft Mods",
-                searchGoogle: "Google Search",
-                modPlaceholder: "e.g. Armor Mod, Car Mod...",
-                cashMethods: "Cash Payment Methods",
-                cashDesc: "Pay directly via e-wallets",
-                contactDev: "Contact Developer for Payment",
-                footer: "© 2025 Game Top-up - Designed by Mahmoud Qarqar. All rights reserved. 🔒 Secure transactions",
-                selectPoints: "Select Points",
-                randomPoints: "Random Points",
-                generate: "Generate",
-                points: "points"
-            },
-            fr: {
-                siteName: "🎮 Recharge Jeux",
-                developer: "Dév: Mahmoud Qarqar",
-                secure: "100% Sécurisé",
-                minecraft: "Minecraft",
-                freefire: "Free Fire",
-                pubg: "PUBG Mobile",
-                otherGames: "Autres Jeux",
-                minecraftTitle: "Minecraft (Bedrock - Java)",
-                freefireTitle: "Free Fire - Offres",
-                pubgTitle: "PUBG Mobile - Prix",
-                otherGamesTitle: "Jeux Variés",
-                coins100: "100 Pièces",
-                coins1000: "1000 Pièces",
-                buyNow: "Acheter",
-                searchMods: "Chercher Mods Minecraft",
-                searchGoogle: "Recherche Google",
-                modPlaceholder: "ex: Mod armure, Mod voiture...",
-                cashMethods: "Méthodes de paiement en espèces",
-                cashDesc: "Payez directement via portefeuilles électroniques",
-                contactDev: "Contacter le développeur",
-                footer: "© 2025 Recharge Jeux - Conçu par Mahmoud Qarqar. Tous droits réservés. 🔒 Transactions sécurisées",
-                selectPoints: "Sélectionner les points",
-                randomPoints: "Points aléatoires",
-                generate: "Générer",
-                points: "points"
-            },
-            es: {
-                siteName: "🎮 Recarga Juegos",
-                developer: "Dev: Mahmoud Qarqar",
-                secure: "100% Seguro",
-                minecraft: "Minecraft",
-                freefire: "Free Fire",
-                pubg: "PUBG Mobile",
-                otherGames: "Otros Juegos",
-                minecraftTitle: "Minecraft (Bedrock - Java)",
-                freefireTitle: "Free Fire - Ofertas",
-                pubgTitle: "PUBG Mobile - Precios",
-                otherGamesTitle: "Juegos Variados",
-                coins100: "100 Monedas",
-                coins1000: "1000 Monedas",
-                buyNow: "Comprar",
-                searchMods: "Buscar Mods Minecraft",
-                searchGoogle: "Buscar en Google",
-                modPlaceholder: "ej: Mod armadura, Mod coches...",
-                cashMethods: "Métodos de pago en efectivo",
-                cashDesc: "Paga directamente con billeteras electrónicas",
-                contactDev: "Contactar desarrollador",
-                footer: "© 2025 Recarga Juegos - Diseñado por Mahmoud Qarqar. Todos los derechos reservados. 🔒 Transacciones seguras",
-                selectPoints: "Seleccionar puntos",
-                randomPoints: "Puntos aleatorios",
-                generate: "Generar",
-                points: "puntos"
-            },
-            de: {
-                siteName: "🎮 Spielaufladung",
-                developer: "Entw: Mahmoud Qarqar",
-                secure: "100% Sicher",
-                minecraft: "Minecraft",
-                freefire: "Free Fire",
-                pubg: "PUBG Mobile",
-                otherGames: "Andere Spiele",
-                minecraftTitle: "Minecraft (Bedrock - Java)",
-                freefireTitle: "Free Fire - Angebote",
-                pubgTitle: "PUBG Mobile - Preise",
-                otherGamesTitle: "Verschiedene Spiele",
-                coins100: "100 Münzen",
-                coins1000: "1000 Münzen",
-                buyNow: "Kaufen",
-                searchMods: "Minecraft Mods suchen",
-                searchGoogle: "Google Suche",
-                modPlaceholder: "z.B. Rüstungs-Mod, Auto-Mod...",
-                cashMethods: "Barzahlungsmethoden",
-                cashDesc: "Direkt über E-Wallets bezahlen",
-                contactDev: "Entwickler kontaktieren",
-                footer: "© 2025 Spielaufladung - Entworfen von Mahmoud Qarqar. Alle Rechte vorbehalten. 🔒 Sichere Transaktionen",
-                selectPoints: "Punkte wählen",
-                randomPoints: "Zufällige Punkte",
-                generate: "Generieren",
-                points: "Punkte"
-            },
-            ru: {
-                siteName: "🎮 Пополнение игр",
-                developer: "Разраб: Махмуд Каркар",
-                secure: "100% Безопасно",
-                minecraft: "Minecraft",
-                freefire: "Free Fire",
-                pubg: "PUBG Mobile",
-                otherGames: "Другие игры",
-                minecraftTitle: "Minecraft (Bedrock - Java)",
-                freefireTitle: "Free Fire - Предложения",
-                pubgTitle: "PUBG Mobile - Цены",
-                otherGamesTitle: "Разные игры",
-                coins100: "100 Монет",
-                coins1000: "1000 Монет",
-                buyNow: "Купить",
-                searchMods: "Поиск модов Minecraft",
-                searchGoogle: "Поиск в Google",
-                modPlaceholder: "например: Мод брони, Мод машин...",
-                cashMethods: "Способы оплаты наличными",
-                cashDesc: "Платите напрямую через электронные кошельки",
-                contactDev: "Связаться с разработчиком",
-                footer: "© 2025 Пополнение игр - Разработано Махмудом Каркаром. Все права защищены. 🔒 Безопасные транзакции",
-                selectPoints: "Выберите очки",
-                randomPoints: "Случайные очки",
-                generate: "Сгенерировать",
-                points: "очков"
-            },
-            zh: {
-                siteName: "🎮 游戏充值",
-                developer: "开发者: Mahmoud Qarqar",
-                secure: "100% 安全",
-                minecraft: "我的世界",
-                freefire: "Free Fire",
-                pubg: "PUBG Mobile",
-                otherGames: "其他游戏",
-                minecraftTitle: "我的世界 (基岩版 - Java版)",
-                freefireTitle: "Free Fire - 充值优惠",
-                pubgTitle: "PUBG Mobile - 价格",
-                otherGamesTitle: "各种游戏",
-                coins100: "100 硬币",
-                coins1000: "1000 硬币",
-                buyNow: "立即购买",
-                searchMods: "搜索我的世界模组",
-                searchGoogle: "谷歌搜索",
-                modPlaceholder: "例如：盔甲模组，汽车模组...",
-                cashMethods: "现金支付方式",
-                cashDesc: "通过电子钱包直接支付",
-                contactDev: "联系开发者付款",
-                footer: "© 2025 游戏充值 - 由 Mahmoud Qarqar 设计。保留所有权利。🔒 安全交易",
-                selectPoints: "选择点数",
-                randomPoints: "随机点数",
-                generate: "生成",
-                points: "点"
-            },
-            ja: {
-                siteName: "🎮 ゲームチャージ",
-                developer: "開発者: Mahmoud Qarqar",
-                secure: "100% 安全",
-                minecraft: "マインクラフト",
-                freefire: "Free Fire",
-                pubg: "PUBG Mobile",
-                otherGames: "他のゲーム",
-                minecraftTitle: "マインクラフト (統合版 - Java版)",
-                freefireTitle: "Free Fire - チャージ特典",
-                pubgTitle: "PUBG Mobile - 価格",
-                otherGamesTitle: "いろいろなゲーム",
-                coins100: "100 コイン",
-                coins1000: "1000 コイン",
-                buyNow: "今すぐ購入",
-                searchMods: "マインクラフトMODを検索",
-                searchGoogle: "Google検索",
-                modPlaceholder: "例: アーマーMOD, 車MOD...",
-                cashMethods: "現金支払い方法",
-                cashDesc: "電子ウォレットで直接支払い",
-                contactDev: "開発者に支払い連絡",
-                footer: "© 2025 ゲームチャージ - Mahmoud Qarqar 設計。全著作権所有。🔒 安全な取引",
-                selectPoints: "ポイントを選択",
-                randomPoints: "ランダムポイント",
-                generate: "生成",
-                points: "ポイント"
-            },
-            ko: {
-                siteName: "🎮 게임 충전",
-                developer: "개발자: Mahmoud Qarqar",
-                secure: "100% 안전",
-                minecraft: "마인크래프트",
-                freefire: "Free Fire",
-                pubg: "PUBG Mobile",
-                otherGames: "기타 게임",
-                minecraftTitle: "마인크래프트 (베드락 - 자바)",
-                freefireTitle: "Free Fire - 충전 혜택",
-                pubgTitle: "PUBG Mobile - 가격",
-                otherGamesTitle: "다양한 게임",
-                coins100: "100 코인",
-                coins1000: "1000 코인",
-                buyNow: "구매하기",
-                searchMods: "마인크래프트 모드 검색",
-                searchGoogle: "Google 검색",
-                modPlaceholder: "예: 갑옷 모드, 자동차 모드...",
-                cashMethods: "현금 결제 수단",
-                cashDesc: "전자 지갑으로 직접 결제",
-                contactDev: "개발자에게 결제 문의",
-                footer: "© 2025 게임 충전 - Mahmoud Qarqar 디자인. 모든 권리 보유. 🔒 안전한 거래",
-                selectPoints: "포인트 선택",
-                randomPoints: "랜덤 포인트",
-                generate: "생성",
-                points: "포인트"
-            },
-            pt: {
-                siteName: "🎮 Recarga de Jogos",
-                developer: "Dev: Mahmoud Qarqar",
-                secure: "100% Seguro",
-                minecraft: "Minecraft",
-                freefire: "Free Fire",
-                pubg: "PUBG Mobile",
-                otherGames: "Outros Jogos",
-                minecraftTitle: "Minecraft (Bedrock - Java)",
-                freefireTitle: "Free Fire - Ofertas",
-                pubgTitle: "PUBG Mobile - Preços",
-                otherGamesTitle: "Jogos Variados",
-                coins100: "100 Moedas",
-                coins1000: "1000 Moedas",
-                buyNow: "Comprar",
-                searchMods: "Buscar Mods Minecraft",
-                searchGoogle: "Pesquisar no Google",
-                modPlaceholder: "ex: Mod de armadura, Mod de carro...",
-                cashMethods: "Métodos de pagamento em dinheiro",
-                cashDesc: "Pague diretamente via carteiras digitais",
-                contactDev: "Contatar desenvolvedor",
-                footer: "© 2025 Recarga de Jogos - Projetado por Mahmoud Qarqar. Todos os direitos reservados. 🔒 Transações seguras",
-                selectPoints: "Selecionar pontos",
-                randomPoints: "Pontos aleatórios",
-                generate: "Gerar",
-                points: "pontos"
-            }
+      // ---------- بيانات الاعتماد المحلية ----------
+      const STORAGE_KEY = 'game_center_users';
+      const CURRENT_USER_KEY = 'currentUser';
+
+      function getUsers() {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      }
+      function saveUsers(users) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+      }
+      function getCurrentUser() {
+        return localStorage.getItem(CURRENT_USER_KEY);
+      }
+      function setCurrentUser(username) {
+        localStorage.setItem(CURRENT_USER_KEY, username);
+      }
+      function clearCurrentUser() {
+        localStorage.removeItem(CURRENT_USER_KEY);
+      }
+
+      // عناصر واجهة المستخدم
+      const authScreen = document.getElementById('authScreen');
+      const appMain = document.getElementById('appMain');
+      const loginFormDiv = document.getElementById('loginForm');
+      const registerFormDiv = document.getElementById('registerForm');
+      const authTitle = document.getElementById('authTitle');
+      const currentUserDisplay = document.getElementById('currentUserDisplay');
+
+      // التحقق من وجود مستخدم مسجل الدخول مسبقاً
+      const savedUser = getCurrentUser();
+      if (savedUser && getUsers()[savedUser]) {
+        showApp(savedUser);
+      } else {
+        authScreen.style.display = 'flex';
+        appMain.style.display = 'none';
+      }
+
+      // وظائف المصادقة
+      window.toggleAuthMode = function(mode) {
+        if (mode === 'register') {
+          loginFormDiv.style.display = 'none';
+          registerFormDiv.style.display = 'block';
+          authTitle.textContent = 'إنشاء حساب جديد';
+        } else {
+          loginFormDiv.style.display = 'block';
+          registerFormDiv.style.display = 'none';
+          authTitle.textContent = 'تسجيل الدخول';
+        }
+        document.getElementById('loginError').textContent = '';
+        document.getElementById('regError').textContent = '';
+      };
+
+      window.login = function() {
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const errorEl = document.getElementById('loginError');
+        if (!username || !password) {
+          errorEl.textContent = 'الرجاء إدخال اسم المستخدم وكلمة المرور.';
+          return;
+        }
+        const users = getUsers();
+        if (!users[username] || users[username] !== password) {
+          errorEl.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.';
+          return;
+        }
+        setCurrentUser(username);
+        showApp(username);
+      };
+
+      window.register = function() {
+        const username = document.getElementById('regUsername').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const errorEl = document.getElementById('regError');
+        if (!username || !password) {
+          errorEl.textContent = 'جميع الحقول مطلوبة.';
+          return;
+        }
+        if (username.length < 3) {
+          errorEl.textContent = 'اسم المستخدم يجب أن يكون 3 أحرف على الأقل.';
+          return;
+        }
+        const users = getUsers();
+        if (users[username]) {
+          errorEl.textContent = 'اسم المستخدم موجود مسبقاً.';
+          return;
+        }
+        users[username] = password;
+        saveUsers(users);
+        setCurrentUser(username);
+        showApp(username);
+      };
+
+      window.logout = function() {
+        clearCurrentUser();
+        authScreen.style.display = 'flex';
+        appMain.style.display = 'none';
+        document.getElementById('loginUsername').value = '';
+        document.getElementById('loginPassword').value = '';
+        document.getElementById('regUsername').value = '';
+        document.getElementById('regPassword').value = '';
+        toggleAuthMode('login');
+      };
+
+      function showApp(username) {
+        authScreen.style.display = 'none';
+        appMain.style.display = 'block';
+        currentUserDisplay.textContent = '👤 ' + username;
+        // إعادة تعيين الصفحة النشطة إلى ماين كرافت
+        switchPage('minecraft');
+      }
+
+      // ---------- التنقل بين الصفحات ----------
+      const pages = document.querySelectorAll('.page-section');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      function switchPage(pageId) {
+        pages.forEach(p => p.classList.remove('active-page'));
+        const target = document.getElementById('page-' + pageId);
+        if (target) target.classList.add('active-page');
+        navLinks.forEach(a => a.classList.remove('active-tab'));
+        const activeNav = document.querySelector(`.nav-links a[data-page="${pageId}"]`);
+        if (activeNav) activeNav.classList.add('active-tab');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          switchPage(this.dataset.page);
+        });
+      });
+
+      // ---------- الوضع الليلي ----------
+      const darkToggle = document.getElementById('darkModeToggle');
+      darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        const icon = darkToggle.querySelector('i');
+        icon.classList.toggle('fa-moon', !document.body.classList.contains('dark'));
+        icon.classList.toggle('fa-sun', document.body.classList.contains('dark'));
+      });
+
+      // ---------- اللغات ----------
+      const translations = {
+        ar: { minecraft_title: "ماين كرافت (بيدروك) - كوينز", support: "دعم واتساب" },
+        en: { minecraft_title: "Minecraft (Bedrock) - Coins", support: "WhatsApp Support" }
+      };
+      const langSelect = document.getElementById('languageSelect');
+      langSelect.addEventListener('change', (e) => {
+        const lang = e.target.value;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+        // تطبيق ترجمات بسيطة
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[lang] && translations[lang][key]) el.textContent = translations[lang][key];
+        });
+      });
+
+      // ---------- السلايدرات والنقاط العشوائية ----------
+      document.querySelectorAll('.gem-slider').forEach(slider => {
+        const update = () => {
+          const val = slider.value;
+          const span = slider.parentElement.querySelector('.slider-value');
+          if (span) span.textContent = val;
         };
+        slider.addEventListener('input', update);
+        update();
+      });
+      document.querySelectorAll('.random-points').forEach(el => {
+        el.innerHTML = `<i class="fas fa-star"></i> نقاط عشوائية: ${Math.floor(Math.random()*8000)+300}`;
+      });
 
-        let currentLang = 'ar';
-
-        function applyLanguage(lang) {
-            currentLang = lang;
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang] && translations[lang][key]) {
-                    el.textContent = translations[lang][key];
-                }
-            });
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                if (translations[lang] && translations[lang][key]) {
-                    el.placeholder = translations[lang][key];
-                }
-            });
-            // تحديث الأقسام الديناميكية
-            renderFreefire();
-            renderPubg();
-            renderOtherGames();
-            localStorage.setItem('lang', lang);
-        }
-
-        // بيانات فري فاير وببجي
-        const freefireData = [
-            { diamonds: "210 🔥", priceEGP: "EGP 25", methods: ["Fawry", "Vodafone Cash"] },
-            { diamonds: "100 🔥", priceEGP: "EGP 50", methods: ["Fawry", "Vodafone Cash", "أورنج كاش"] },
-            { diamonds: "50 🔥", priceEGP: "EGP 100", methods: ["Fawry", "Vodafone Cash", "أورنج كاش"] },
-            { diamonds: "1,060 🔥", priceEGP: "EGP 250", methods: ["Fawry", "Vodafone Cash"] },
-            { diamonds: "520 🔥", priceEGP: "EGP 500", methods: ["Fawry", "Vodafone Cash", "أورنج كاش"] }
-        ];
-
-        const pubgData = [
-            { uc: "2,200 UC", priceEGP: "EGP 1,000", methods: ["Fawry", "Vodafone Cash", "أورنج كاش"] },
-            { uc: "Elite Pass", priceEGP: "EGP 251.99", methods: ["بطاقة النخبة"] },
-            { uc: "Prime Plus", priceEGP: "EGP 125.97", methods: ["رئيس", "مصري"] },
-            { uc: "15 حجم", priceEGP: "EGP 125.99", methods: ["عرض الأسبوع"] }
-        ];
-
-        function renderFreefire() {
-            const container = document.getElementById('freefireCards');
-            if (!container) return;
-            const t = translations[currentLang];
-            container.innerHTML = freefireData.map(item => `
-                <div class="card">
-                    <div class="emoji-badge">💎🔥</div>
-                    <h3>${item.diamonds} ماسات</h3>
-                    <p class="price-egp">${item.priceEGP}</p>
-                    <div class="payment-methods">${item.methods.map(m => `<span>${m}</span>`).join(' ')}</div>
-                    <button class="btn-buy"><i class="fas fa-shopping-cart"></i> ${t.buyNow}</button>
-                </div>
-            `).join('');
-            attachBuyEvents();
-        }
-
-        function renderPubg() {
-            const container = document.getElementById('pubgCards');
-            if (!container) return;
-            const t = translations[currentLang];
-            container.innerHTML = pubgData.map(item => `
-                <div class="card">
-                    <div class="emoji-badge">🎖️🔫</div>
-                    <h3>${item.uc}</h3>
-                    <p class="price-egp">${item.priceEGP}</p>
-                    <div class="payment-methods">${item.methods.map(m => `<span>${m}</span>`).join(' ')}</div>
-                    <button class="btn-buy"><i class="fas fa-shopping-cart"></i> ${t.buyNow}</button>
-                </div>
-            `).join('');
-            attachBuyEvents();
-        }
-
-        // الألعاب الجديدة
-        const otherGamesList = [
-            { name: "Armed Heist", emoji: "💰🔫", file: "1000005033" },
-            { name: "Roblox", emoji: "🧱🌍", file: "1000005032" },
-            { name: "eFootball™", emoji: "⚽🥅", file: "1000005031" },
-            { name: "Mobile Legends", emoji: "🐉⚔️", file: "1000005030" },
-            { name: "Ludo King", emoji: "🎲👑", file: "1000005029" },
-            { name: "Call of Duty Mobile", emoji: "🔫💣", file: "1000005028" }
-        ];
-
-        function renderOtherGames() {
-            const container = document.getElementById('otherGamesContainer');
-            if (!container) return;
-            const t = translations[currentLang];
-            container.innerHTML = otherGamesList.map(game => {
-                const min = 100, max = 10000, step = 100;
-                return `
-                <div class="card game-slider-card">
-                    <div class="emoji-badge">${game.emoji}</div>
-                    <h3>${game.name}</h3>
-                    <div class="range-container">
-                        <label>${t.selectPoints}: <strong id="val_${game.file}">5000</strong> ${t.points}</label>
-                        <input type="range" min="${min}" max="${max}" step="${step}" value="5000" class="points-slider" data-target="val_${game.file}">
-                    </div>
-                    <div class="random-points">
-                        <span>${t.randomPoints}: <strong id="rand_${game.file}">0</strong></span>
-                        <button class="btn-random" data-game="${game.file}">🎲 ${t.generate}</button>
-                    </div>
-                    <button class="btn-buy"><i class="fas fa-shopping-cart"></i> ${t.buyNow}</button>
-                </div>
-                `;
-            }).join('');
-
-            // تفعيل السلايدر
-            document.querySelectorAll('.points-slider').forEach(slider => {
-                slider.addEventListener('input', function() {
-                    const targetId = this.getAttribute('data-target');
-                    const display = document.getElementById(targetId);
-                    if (display) display.textContent = this.value;
-                });
-            });
-
-            // زر النقاط العشوائية
-            document.querySelectorAll('.btn-random').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const gameId = this.getAttribute('data-game');
-                    const randomPoints = Math.floor(Math.random() * (5000 - 100 + 1)) + 100;
-                    const randDisplay = document.getElementById('rand_' + gameId);
-                    if (randDisplay) randDisplay.textContent = randomPoints;
-                });
-            });
-
-            attachBuyEvents();
-        }
-
-        function attachBuyEvents() {
-            document.querySelectorAll('.btn-buy').forEach(btn => {
-                if (!btn.hasAttribute('data-whatsapp-linked')) {
-                    btn.setAttribute('data-whatsapp-linked', 'true');
-                    btn.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        window.open('https://wa.me/201027141208', '_blank');
-                    });
-                }
-            });
-        }
-
-        // التنقل بين الأقسام
-        const navItems = document.querySelectorAll('.nav-item');
-        const sections = {
-            minecraft: document.getElementById('minecraft'),
-            freefire: document.getElementById('freefire'),
-            pubg: document.getElementById('pubg'),
-            'other-games': document.getElementById('other-games')
-        };
-
-        navItems.forEach(btn => {
-            btn.addEventListener('click', function() {
-                navItems.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                const sectionKey = this.dataset.section;
-                Object.keys(sections).forEach(key => {
-                    if (sections[key]) sections[key].classList.remove('active');
-                });
-                if (sections[sectionKey]) sections[sectionKey].classList.add('active');
-            });
+      // ---------- أزرار الواتساب ----------
+      document.querySelectorAll('.btn .fa-whatsapp').forEach(icon => {
+        icon.closest('.btn').addEventListener('click', function(e) {
+          e.preventDefault();
+          window.open('https://wa.me/201027141208', '_blank');
         });
+      });
 
-        // بحث مودات
-        document.getElementById('searchModBtn')?.addEventListener('click', function() {
-            const query = document.getElementById('modSearch')?.value.trim();
-            if (query) {
-                window.open(`https://www.google.com/search?q=${encodeURIComponent('ماين كرافت مود ' + query)}`, '_blank');
-            } else {
-                alert('اكتب اسم المود للبحث عنه 📦');
-            }
-        });
-
-        // الوضع الليلي
-        const darkToggle = document.getElementById('darkModeToggle');
-        darkToggle?.addEventListener('click', function() {
-            document.body.classList.toggle('dark');
-            const icon = this.querySelector('i');
-            if (document.body.classList.contains('dark')) {
-                icon.className = 'fas fa-sun';
-                localStorage.setItem('theme', 'dark');
-            } else {
-                icon.className = 'fas fa-moon';
-                localStorage.setItem('theme', 'light');
-            }
-        });
-
-        if (localStorage.getItem('theme') === 'dark') {
-            document.body.classList.add('dark');
-            const icon = darkToggle?.querySelector('i');
-            if (icon) icon.className = 'fas fa-sun';
-        }
-
-        // تبديل وضع الجوال/كمبيوتر
-        const viewToggle = document.getElementById('viewModeToggle');
-        viewToggle?.addEventListener('click', function() {
-            document.body.classList.toggle('mobile-view');
-            const icon = this.querySelector('i');
-            if (document.body.classList.contains('mobile-view')) {
-                icon.className = 'fas fa-desktop';
-                this.title = 'وضع الكمبيوتر';
-            } else {
-                icon.className = 'fas fa-mobile-alt';
-                this.title = 'وضع الجوال';
-            }
-            localStorage.setItem('viewMode', document.body.classList.contains('mobile-view') ? 'mobile' : 'desktop');
-        });
-
-        if (localStorage.getItem('viewMode') === 'mobile') {
-            document.body.classList.add('mobile-view');
-            const icon = viewToggle?.querySelector('i');
-            if (icon) icon.className = 'fas fa-desktop';
-        }
-
-        // اللغة
-        const langSelect = document.getElementById('languageSelect');
-        langSelect?.addEventListener('change', function() {
-            applyLanguage(this.value);
-        });
-
-        // تحميل اللغة المحفوظة
-        const savedLang = localStorage.getItem('lang') || 'ar';
-        langSelect.value = savedLang;
-        applyLanguage(savedLang);
-
-        // التهيئة الأولية
-        renderFreefire();
-        renderPubg();
-        renderOtherGames();
+      // ---------- بحث المودات ----------
+      window.searchMods = function() {
+        const q = document.getElementById('modSearch').value.trim();
+        const res = document.getElementById('searchResults');
+        if (!q) { res.innerHTML = '<p>أدخل كلمة بحث.</p>'; return; }
+        res.innerHTML = `<p>🔍 نتائج عن "<strong>${q}</strong>"</p><a href="https://www.google.com/search?q=${encodeURIComponent(q+' minecraft mods')}" target="_blank" style="color:var(--accent);">فتح في جوجل</a>`;
+      };
     })();
-</script>
+  </script>
 </body>
 </html>
